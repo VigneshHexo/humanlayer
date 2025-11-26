@@ -324,6 +324,81 @@ model: opus (optional - which Claude model to use)
 #### Workflows = The Logic Inside Commands
 These are the **multi-step processes** that the slash commands orchestrate. Some commands contain simple workflows, others are quite complex.
 
+---
+
+### Complete Command Reference (27 Commands)
+
+**Location**: `.claude/commands/` directory - All commands are stored as markdown files
+
+#### 🎯 Planning & Implementation (7 commands)
+
+| Command | Description |
+|---------|-------------|
+| `/create_plan` | Create detailed implementation plans through interactive research and iteration |
+| `/create_plan_generic` | Create detailed implementation plans with thorough research and iteration |
+| `/create_plan_nt` | Create implementation plans with thorough research (no thoughts directory) |
+| `/implement_plan` | Implement technical plans from thoughts/shared/plans with verification |
+| `/iterate_plan` | Iterate on existing implementation plans with thorough research and updates |
+| `/iterate_plan_nt` | Iterate on existing implementation plans with thorough research and updates |
+| `/validate_plan` | Validate implementation against plan, verify success criteria, identify issues |
+
+#### 🔬 Research & Analysis (4 commands)
+
+| Command | Description |
+|---------|-------------|
+| `/research_codebase` | Document codebase as-is with thoughts directory for historical context |
+| `/research_codebase_generic` | Research codebase comprehensively using parallel sub-agents |
+| `/research_codebase_nt` | Document codebase as-is without evaluation or recommendations |
+| `/debug` | Debug issues by investigating logs, database state, and git history |
+
+#### 🤖 Automated Workflows - "Ralph" (3 commands)
+
+| Command | Description |
+|---------|-------------|
+| `/ralph_research` | Research highest priority Linear ticket needing investigation |
+| `/ralph_plan` | Create implementation plan for highest priority Linear ticket ready for spec |
+| `/ralph_impl` | Implement highest priority small Linear ticket with worktree setup |
+
+#### 👥 Team Collaboration (3 commands)
+
+| Command | Description |
+|---------|-------------|
+| `/create_handoff` | Create handoff document for transferring work to another session |
+| `/resume_handoff` | Resume work from handoff document with context analysis and validation |
+| `/local_review` | Set up worktree for reviewing colleague's branch |
+
+#### 🔄 Git & Version Control (6 commands)
+
+| Command | Description |
+|---------|-------------|
+| `/commit` | Create git commits with user approval and no Claude attribution |
+| `/ci_commit` | Create git commits for session changes with clear, atomic messages |
+| `/describe_pr` | Generate comprehensive PR descriptions following repository templates |
+| `/describe_pr_nt` | Generate comprehensive PR descriptions following repository templates |
+| `/ci_describe_pr` | Generate comprehensive PR descriptions following repository templates |
+| `/create_worktree` | Create worktree and launch implementation session for a plan |
+
+#### 🎫 Project Management (1 command)
+
+| Command | Description |
+|---------|-------------|
+| `/linear` | Manage Linear tickets - create, update, comment, and follow workflow patterns |
+
+#### 🚀 Meta-Workflows (3 commands)
+
+| Command | Description |
+|---------|-------------|
+| `/oneshot` | Research ticket and launch planning session |
+| `/oneshot_plan` | Execute ralph plan and implementation for a ticket |
+| `/founder_mode` | Create Linear ticket and PR for experimental features after implementation |
+
+**Key Variants**:
+- **`_nt` suffix** = "No Thoughts" - versions that don't use the thoughts directory system
+- **`_generic` suffix** = Generic/reusable versions not specific to this codebase
+- **`ci_` prefix** = Continuous Integration versions with automated/non-interactive workflows
+
+---
+
 ### Types of Commands by Complexity
 
 #### 1️⃣ Simple Commands (Single workflow step)
